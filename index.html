@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Texas Hold'em Poker</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Phase tracker -->
+      <div class="phase-track" id="phaseTrack">
+        <div class="phase-dot" title="Pre-Flop"></div>
+        <div class="phase-dot" title="Flop"></div>
+        <div class="phase-dot" title="Turn"></div>
+        <div class="phase-dot" title="River"></div>
+        <div class="phase-dot" title="Showdown"></div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-wrap">
+        <div class="felt-table" id="feltTable">
+          <div class="pot-area">
+            <div class="pot-label">Pot</div>
+            <div class="pot-value" id="potDisplay">$0</div>
+          </div>
+          <div class="community" id="communityCards">
+            <div class="card placeholder"></div>
+            <div class="card placeholder"></div>
+            <div class="card placeholder"></div>
+            <div class="card placeholder"></div>
+            <div class="card placeholder"></div>
+          </div>
+          <div class="stage-pill" id="stageLabel">Waiting to deal</div>
+        </div>
+      </div>
+
+      <!-- Winner Banner -->
+      <div class="winner-banner" id="winnerBanner">
+        <div class="winner-name" id="winnerName"></div>
+        <div class="winner-detail" id="winnerDetail"></div>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions-panel">
+        <div class="actions-title" id="actionTitle">Ready to play</div>
+        <div class="actions-row" id="actionButtons">
+          <button class="action-btn btn-deal" id="dealBtn">Deal New Hand</button>
+        </div>
+        <div class="raise-row" id="raiseRow" style="display:none">
+          <label for="raiseSlider">Raise to</label>
+          <input type="range" id="raiseSlider" min="20" max="500" step="10" value="40"
+            oninput="document.getElementById('raiseDisplay').textContent = '$' + this.value" />
+          <span class="raise-amount" id="raiseDisplay">$40</span>
+        </div>
+      </div>
+
+      <!-- Action log -->
+      <div class="log-area" id="logArea"></div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

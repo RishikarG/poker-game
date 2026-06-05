@@ -1,0 +1,227 @@
+/* style.css — Poker Table */
+
+:root {
+  --felt: #1a3a2a;
+  --felt-border: #0d2219;
+  --card-bg: #ffffff;
+  --card-back: #1a1a2e;
+  --chip-gold: #c9a227;
+  --text-light: #f0e6d3;
+  --text-dim: #8a9e8a;
+  --pot-glow: #f0c040;
+  --active-seat: #2dbe6c;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #0f1f17;
+  font-family: 'Georgia', serif;
+  color: var(--text-light);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+}
+
+#app {
+  width: 100%;
+  max-width: 680px;
+}
+
+/* Phase Tracker */
+.phase-track {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.phase-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  transition: background 0.3s;
+}
+.phase-dot.done { background: var(--active-seat); }
+.phase-dot.current { background: var(--pot-glow); }
+
+/* Table */
+.table-wrap {
+  position: relative;
+  width: 100%;
+  padding-bottom: 54%;
+  margin-bottom: 1.5rem;
+}
+.felt-table {
+  position: absolute;
+  inset: 0;
+  background: var(--felt);
+  border-radius: 50%;
+  border: 8px solid var(--felt-border);
+  outline: 3px solid #0a1a12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+/* Pot */
+.pot-area { text-align: center; margin-bottom: 4px; }
+.pot-label { font-size: 11px; color: var(--text-dim); letter-spacing: 1px; text-transform: uppercase; }
+.pot-value { font-size: 22px; font-weight: bold; color: var(--pot-glow); }
+
+/* Community Cards */
+.community { display: flex; gap: 6px; margin: 4px 0; }
+.stage-pill { font-size: 11px; color: var(--text-dim); letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
+
+/* Cards */
+.card {
+  width: 38px; height: 54px;
+  background: var(--card-bg);
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: bold;
+  user-select: none;
+  transition: transform 0.2s;
+}
+.card.red { color: #c0392b; }
+.card.black { color: #1a1a1a; }
+.card.face-down {
+  background: var(--card-back);
+  background-image: repeating-linear-gradient(45deg, #222244 0, #222244 3px, #1a1a2e 3px, #1a1a2e 8px);
+  color: transparent;
+}
+.card.placeholder {
+  background: rgba(255,255,255,0.07);
+  border: 1.5px dashed rgba(255,255,255,0.2);
+}
+.card.winner-card {
+  transform: scale(1.12);
+  border-color: var(--chip-gold);
+  box-shadow: 0 0 6px rgba(201,162,39,0.6);
+}
+
+/* Seats */
+.seat {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.player-box {
+  background: rgba(0,0,0,0.55);
+  border: 1.5px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 5px 10px;
+  min-width: 84px;
+  text-align: center;
+  position: relative;
+  transition: border-color 0.2s;
+}
+.player-box.active {
+  border-color: var(--active-seat);
+  box-shadow: 0 0 0 2px rgba(45,190,108,0.25);
+}
+.player-box.folded { opacity: 0.4; }
+.player-box.winner {
+  border-color: var(--chip-gold);
+  box-shadow: 0 0 0 2px rgba(201,162,39,0.4);
+  background: rgba(40,30,0,0.7);
+}
+.player-name { font-size: 11px; color: var(--text-light); font-weight: 500; }
+.player-chips { font-size: 12px; color: var(--chip-gold); font-weight: bold; }
+.player-bet { font-size: 10px; color: #a0cfb0; margin-top: 1px; }
+.player-hand-rank { font-size: 9px; color: #d4af37; margin-top: 2px; font-style: italic; }
+.dealer-btn {
+  position: absolute;
+  top: -8px; right: -8px;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--chip-gold);
+  color: #1a1a1a;
+  font-size: 8px; font-weight: bold;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid #8a6a10;
+}
+
+/* Hole Cards */
+.hole-cards { display: flex; gap: 3px; }
+.hole-cards .card { width: 22px; height: 32px; font-size: 9px; border-radius: 3px; }
+
+/* Winner Banner */
+.winner-banner {
+  background: rgba(40,30,0,0.92);
+  border: 1px solid var(--chip-gold);
+  border-radius: 8px;
+  padding: 10px 16px;
+  text-align: center;
+  margin-bottom: 10px;
+  display: none;
+}
+.winner-banner.show { display: block; }
+.winner-name { font-size: 16px; color: var(--chip-gold); font-weight: bold; }
+.winner-detail { font-size: 12px; color: #e8d080; margin-top: 3px; }
+
+/* Actions Panel */
+.actions-panel {
+  background: rgba(0,0,0,0.4);
+  border: 0.5px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 0.5rem;
+}
+.actions-title {
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.actions-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.action-btn {
+  flex: 1; min-width: 70px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 13px; font-weight: 600;
+  cursor: pointer; border: none;
+  font-family: 'Georgia', serif;
+  transition: opacity 0.15s, transform 0.1s;
+}
+.action-btn:active { transform: scale(0.97); }
+.btn-fold   { background: #4a2020; color: #f0a0a0; } .btn-fold:hover   { background: #6a2020; }
+.btn-check  { background: #1a3a4a; color: #a0d0f0; } .btn-check:hover  { background: #2a4a6a; }
+.btn-call   { background: #1a4a2a; color: #a0f0b0; } .btn-call:hover   { background: #2a6a3a; }
+.btn-raise  { background: #4a3a10; color: #f0d080; } .btn-raise:hover  { background: #6a5010; }
+.btn-allin  { background: #3a1040; color: #e0a0f8; } .btn-allin:hover  { background: #5a1a60; }
+.btn-deal   {
+  background: #2a4a2a; color: #a0e8a0;
+  border: 1px solid #4a8a4a;
+  width: 100%; padding: 10px; font-size: 14px;
+}
+.btn-deal:hover { background: #3a6a3a; }
+
+/* Raise Slider */
+.raise-row { display: flex; align-items: center; gap: 10px; }
+.raise-row label { font-size: 12px; color: var(--text-dim); white-space: nowrap; }
+.raise-row input[type=range] { flex: 1; }
+.raise-amount { font-size: 14px; color: var(--chip-gold); font-weight: bold; min-width: 50px; text-align: right; }
+
+/* Log */
+.log-area {
+  margin-top: 1rem;
+  background: rgba(0,0,0,0.3);
+  border: 0.5px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  padding: 10px 14px;
+  max-height: 120px;
+  overflow-y: auto;
+}
+.log-entry { font-size: 12px; color: var(--text-dim); line-height: 1.7; }
+.log-entry span { color: #b0d8b0; }
+.log-entry em { color: var(--chip-gold); font-style: normal; }
